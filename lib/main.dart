@@ -7,6 +7,7 @@ import 'screens/home_screen.dart';
 import 'screens/report_screen.dart';
 import 'screens/item_list_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/campus_info_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -28,6 +29,7 @@ class MyApp extends StatelessWidget {
         '/report': (_) => const ReportScreen(),
         '/items': (_) => const ItemListScreen(),
         '/profile': (_) => const ProfileScreen(),
+        '/info': (_) => const CampusInfoScreen(),
       },
     );
   }

@@ -124,6 +124,17 @@ class _Body extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 14),
+        SizedBox(
+          width: double.infinity,
+          child: _MenuTile(
+            icon: Icons.campaign_rounded,
+            color: AppColors.royal,
+            title: 'Info Kampus',
+            subtitle: 'Pengumuman dan panduan dari REST API / local JSON.',
+            onTap: () => Navigator.pushNamed(context, '/info'),
+          ),
+        ),
         const SizedBox(height: 28),
         Row(
           children: [

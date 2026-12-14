@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## v1.1 - API/Data Extension (BAB 8)
+Tanggal: 2026-12-14
+Perubahan:
+- Menambahkan sumber data REST API (JSONPlaceholder, GET) dan local JSON (`assets/data/campus_info.json`).
+- Menambahkan model `CampusInfo` dengan `fromJson` yang membaca field `description` atau `body`.
+- Menambahkan `CampusApiService` (http + timeout 10 detik), `CampusLocalService` (rootBundle), dan parser bersama `parseCampusInfos`.
+- Menambahkan screen Info Kampus (`/info`) dengan FutureBuilder, pilihan sumber data, dan menu di Home.
+- Menambahkan loading, error (tombol Coba Lagi), empty, dan data state.
+- Menambahkan mode uji state (simulasi error dan data kosong) untuk bukti demo.
+- Menambahkan dependency `http` dan mendaftarkan asset JSON di `pubspec.yaml`; versi aplikasi menjadi 1.1.0.
+- Menambahkan `test/campus_info_test.dart`; memperbarui README dan AI_USAGE.
+- Fitur v1.0 (navigasi, form, CRUD) tidak diubah.
+Bukti:
+- Screenshot data tampil (API dan local JSON): [isi link]
+- Screenshot loading/error/empty: [isi link]
+- Commit Git: [isi link]
+- AI_USAGE.md tersedia.
+
 ## v1.0 - Mini App Release (UTS)
 Tanggal: [YYYY-MM-DD]
 Perubahan:

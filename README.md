@@ -11,10 +11,10 @@ barang hilang di kampus dan melihat barang yang sudah ditemukan.
 - **Pengguna sasaran:** Mahasiswa, dosen, dan staf kampus.
 
 ## Milestone Saat Ini
-Mini App v1.0 (integrasi Prototype v0.0, UI Blueprint, Navigation v0.1, Form & Validation v0.2, Data Module v0.3)
+API/Data Extension v1.1 (BAB 8) di atas Mini App v1.0 (integrasi Prototype v0.0, UI Blueprint, Navigation v0.1, Form & Validation v0.2, Data Module v0.3)
 
 ## Versi
-v1.0 - Mini App Release
+v1.1 - API/Data Extension (sebelumnya v1.0 - Mini App Release)
 
 ## Fitur Minimal Mini App v1.0
 | No | Fitur | Implementasi |
@@ -39,6 +39,7 @@ v1.0 - Mini App Release
 - Profil Saya (Form Data Pengguna, BAB 6)
 - Form Lapor Barang (juga dipakai sebagai form Ubah Laporan)
 - Daftar Barang / Data Module (cari, filter, ubah, hapus, tandai ditemukan)
+- Info Kampus (BAB 8: data dari REST API atau local JSON)
 
 ## Cara Menjalankan
 ```bash
@@ -110,6 +111,88 @@ Input create/update memakai form tervalidasi dari BAB 6.
 | Empty state | Hapus semua data | "Belum ada data. Silakan tambahkan data baru." |
 | Form BAB 6 tetap jalan | Kirim form kosong | Validasi dan feedback tetap berfungsi |
 
+## BAB 8 - API/Data Extension v1.1
+
+Nama: Suci nur | NIM: [isi NIM]
+
+### Sumber Data
+Screen baru **Info Kampus** (`/info`, menu di Home) bisa memakai dua sumber, dipilih lewat tombol di layar:
+
+| Sumber | Lokasi | Keterangan |
+|---|---|---|
+| REST API (default) | `https://jsonplaceholder.typicode.com/posts` (GET) | API publik latihan, data dummy, tanpa API key. Dibatasi 10 data. |
+| Local JSON | `assets/data/campus_info.json` | Data buatan sendiri tentang layanan barang temuan kampus. Jalan tanpa internet. |
+
+Fitur lama (CRUD barang hilang BAB 7, form BAB 6, navigasi BAB 5) tidak diubah dan tetap berjalan.
+
+### Struktur JSON
+Local JSON (buatan sendiri):
+```json
+{ "id": 1, "category": "Layanan", "title": "Pos Penitipan Barang Temuan", "description": "..." }
+```
+REST API (JSONPlaceholder):
+```json
+{ "userId": 1, "id": 1, "title": "...", "body": "..." }
+```
+`CampusInfo.fromJson` memetakan `description` **atau** `body` ke satu field `description`, sehingga satu model dipakai untuk dua sumber.
+
+### Alur Request-Response
+1. Screen dibuka -> `initState` memanggil loader (`CampusApiService.fetchInfos` atau `CampusLocalService.loadInfos`).
+2. API: `http.get(url)` dengan timeout 10 detik -> cek `statusCode == 200` -> `jsonDecode` -> `List<CampusInfo>`.
+3. Local JSON: `rootBundle.loadString(path)` -> `jsonDecode` -> `List<CampusInfo>` (parser sama: `parseCampusInfos`).
+4. `FutureBuilder` memilih tampilan berdasarkan hasil Future.
+
+### Struktur File Baru
+```
+assets/data/campus_info.json
+lib/models/campus_info.dart            # model + fromJson
+lib/services/campus_parser.dart        # parseCampusInfos + DataLoadException
+lib/services/campus_api_service.dart   # GET REST API
+lib/services/campus_local_service.dart # baca local JSON
+lib/screens/campus_info_screen.dart    # FutureBuilder + 4 state
+lib/widgets/info_card.dart
+test/campus_info_test.dart
+```
+
+### Loading, Error, Empty, Data State
+| State | Kapan | Tampilan |
+|---|---|---|
+| Loading | Future belum selesai | Progress indicator + "Memuat data..." |
+| Error | Timeout, tidak ada koneksi, status bukan 200, JSON rusak, file tidak ada | Pesan jelas + tombol "Coba Lagi" |
+| Empty | Berhasil dimuat tetapi list kosong | "Belum ada data tersedia." + tombol "Coba Lagi" |
+| Data | Data tersedia | Daftar kartu informasi |
+
+Untuk bukti error/empty tanpa mematikan internet, buka menu ikon labu (Mode uji state) di pojok kanan atas screen Info Kampus: **Simulasi error** atau **Simulasi data kosong**. Pilih **Normal** untuk kembali.
+
+### Skenario Uji BAB 8
+| Skenario | Aksi | Hasil yang diharapkan |
+|---|---|---|
+| Data API tampil | Home -> Info Kampus (internet aktif) | Loading, lalu 10 kartu dari JSONPlaceholder |
+| Data local JSON tampil | Pilih "Local JSON" | Loading singkat, lalu 6 kartu layanan kampus |
+| Error | Matikan internet / pilih "Simulasi error" | "Data gagal dimuat" + pesan + "Coba Lagi" |
+| Coba lagi | Aktifkan internet, tekan "Coba Lagi" | Data tampil |
+| Empty | Menu uji -> "Simulasi data kosong" | "Belum ada data tersedia." |
+| Fitur lama | Buka Daftar Barang, Lapor, Profil | Tetap berjalan |
+
+### Cara Menjalankan dan Menguji
+```bash
+flutter pub get
+flutter run -d chrome
+flutter test
+```
+
+### Bukti Running
+Screenshot/video: [isi link] (data API, local JSON, loading, error, empty)
+
+### Kendala dan Solusi
+[isi sesuai pengalaman sendiri]
+
+### Catatan AI
+Lihat `AI_USAGE.md` (bagian BAB 8).
+
+### Rencana Menuju BAB 9
+Menambahkan validasi login dan keamanan dasar (privasi data, tidak menyimpan credential di repository).
+
 ## Build APK
 ```bash
 flutter build apk --release
@@ -119,4 +202,5 @@ flutter build apk --release
 ## Catatan Keamanan Data
 Data yang digunakan merupakan data simulasi dan tidak memuat data pribadi nyata,
 API key, token, password, credential, atau data sensitif. Nomor kontak pada mock
-data adalah nomor contoh.
+data adalah nomor contoh. API yang dipakai pada BAB 8 (JSONPlaceholder) bersifat
+publik, tanpa autentikasi, dan tidak memerlukan API key.

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "category": "Layanan",
+    "title": "Pos Penitipan Barang Temuan",
+    "description": "Barang yang ditemukan di area kampus dapat dititipkan ke pos keamanan terdekat agar mudah diambil oleh pemiliknya."
+  },
+  {
+    "id": 2,
+    "category": "Layanan",
+    "title": "Jam Layanan Pengambilan Barang",
+    "description": "Pengambilan barang dilayani pada hari kerja pukul 08.00-15.00 WIB. Bawa kartu mahasiswa sebagai tanda pengenal."
+  },
+  {
+    "id": 3,
+    "category": "Panduan",
+    "title": "Cara Mengklaim Barang",
+    "description": "Sebutkan ciri-ciri barang yang tidak tampak dari luar, misalnya isi dompet atau wallpaper HP, untuk memastikan barang benar milik Anda."
+  },
+  {
+    "id": 4,
+    "category": "Tips",
+    "title": "Tandai Barang Berharga",
+    "description": "Tulis nama atau tempel stiker kecil pada tas, botol minum, dan perangkat elektronik agar lebih mudah dikenali."
+  },
+  {
+    "id": 5,
+    "category": "Tips",
+    "title": "Segera Laporkan Kehilangan",
+    "description": "Semakin cepat laporan dibuat, semakin besar peluang barang ditemukan. Cantumkan lokasi terakhir dan waktu perkiraan hilang."
+  },
+  {
+    "id": 6,
+    "category": "Panduan",
+    "title": "Kartu Mahasiswa Hilang",
+    "description": "Laporkan ke bagian akademik untuk pembuatan kartu pengganti dan simpan bukti laporan dari aplikasi ini."
+  }
+]
